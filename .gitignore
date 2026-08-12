@@ -1,0 +1,11 @@
+# Configuración local de Claude Code
+.claude/
+
+# Sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporales
+*.tmp
+*.log

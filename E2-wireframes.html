@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2 · Wireframes — Plataforma white-label de lotes de seminuevos</title>
+<style>
+  :root{
+    --w: 375px;
+    --ink:#141414; --ink2:#5a5a5a; --ink3:#8d8d8d;
+    --line:#d2d2d2; --line2:#e6e6e6;
+    --fill:#f0f0f0; --fill2:#e2e2e2; --paper:#fff; --bg:#fafafa;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+
+  /* ---------- chrome del documento ---------- */
+  header.doc{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:baseline}
+  header.doc h1{font-size:15px;margin:0;font-weight:650;letter-spacing:-.01em}
+  header.doc .meta{font-family:var(--mono);font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+  .toggle{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+  .toggle button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border:0;background:var(--paper);color:var(--ink2);cursor:pointer}
+  .toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .toggle button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+
+  .intro{max-width:760px;padding:26px 20px 6px;color:var(--ink2)}
+  .intro p{margin:0 0 10px}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;padding:8px 20px 24px;font-family:var(--mono);font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .sw{width:22px;height:12px;border:1px solid var(--line)}
+  .sw.img{background:var(--fill);background-image:linear-gradient(45deg,var(--fill2) 25%,transparent 25%,transparent 50%,var(--fill2) 50%,var(--fill2) 75%,transparent 75%);background-size:8px 8px}
+  .sw.act{background:var(--ink);border-color:var(--ink)}
+  .sw.fld{background:var(--paper);border-style:dashed}
+
+  main{padding:0 20px 80px;display:flex;flex-direction:column;gap:56px;align-items:flex-start}
+
+  /* ---------- marco de pantalla ---------- */
+  .screen{width:100%}
+  .screen > h2{font-size:13px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink);margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .screen > .desc{color:var(--ink2);font-size:13px;margin:0 0 14px;max-width:70ch}
+  .device{width:var(--w);max-width:100%;border:1px solid var(--line);background:var(--paper);transition:width .18s ease}
+  .device .bar{border-bottom:1px solid var(--line2);padding:6px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink3);display:flex;justify-content:space-between}
+  .pad{padding:12px}
+
+  /* ---------- primitivas de wireframe ---------- */
+  .box{border:1px solid var(--line);background:var(--paper)}
+  .img{background:var(--fill);background-image:linear-gradient(45deg,var(--fill2) 25%,transparent 25%,transparent 50%,var(--fill2) 50%,var(--fill2) 75%,transparent 75%);background-size:14px 14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.06em;text-align:center;padding:4px}
+  .txt{background:var(--fill);height:9px;border-radius:1px}
+  .txt.s{width:40%} .txt.m{width:65%} .txt.l{width:88%} .txt.f{width:100%}
+  .txt.tall{height:15px}
+  .stack{display:flex;flex-direction:column;gap:6px}
+  .row{display:flex;gap:8px;align-items:center}
+  .btn{border:1px solid var(--ink);padding:8px 10px;text-align:center;font-size:12px;font-weight:600}
+  .btn.pri{background:var(--ink);color:#fff}
+  .btn.sec{border-color:var(--line);color:var(--ink2);font-weight:500}
+  .btn.full{display:block;width:100%}
+  .fld{border:1px dashed var(--line);padding:9px 10px;font-size:12px;color:var(--ink3);background:var(--paper)}
+  .fld.req::after{content:" *";color:var(--ink)}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;color:var(--ink2);white-space:nowrap}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tag{position:absolute;top:8px;left:8px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding:3px 6px;text-transform:uppercase}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grid3{display:grid;grid-template-columns:1fr;gap:8px}
+  .grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .rel{position:relative}
+  .hr{height:1px;background:var(--line2);margin:10px 0}
+  .sec{border-top:1px solid var(--line2);padding-top:12px;margin-top:12px}
+
+  /* anotaciones */
+  .note{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--ink3);text-transform:uppercase;padding-left:8px;border-left:2px solid var(--line);margin:2px 0}
+  .note.warn{border-left-color:var(--ink);color:var(--ink2)}
+  .cap{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase;margin:0 0 5px}
+
+  /* barras y tablas de admin */
+  .side{border-right:1px solid var(--line2);padding:10px;min-width:150px}
+  .side .item{font-size:12px;color:var(--ink2);padding:6px 4px;border-radius:2px}
+  .side .item.on{background:var(--fill);color:var(--ink);font-weight:600}
+  .side .sub{padding-left:14px;font-size:11.5px}
+  .tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+  .tbl th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);border-bottom:1px solid var(--line);padding:6px 4px;font-weight:500}
+  .tbl td{border-bottom:1px solid var(--line2);padding:8px 4px;color:var(--ink2)}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+  .dot.o{background:var(--paper);border:1.5px solid var(--ink3)}
+  .kpi{border:1px solid var(--line);padding:10px}
+  .kpi .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+  .kpi .v{font-size:22px;font-weight:650;letter-spacing:-.02em;margin-top:4px}
+  .kpi .d{font-size:10.5px;color:var(--ink3);margin-top:2px}
+  .steps{display:flex;gap:4px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;text-transform:uppercase}
+  .steps div{flex:1;border-bottom:2px solid var(--line);padding-bottom:5px;color:var(--ink3);text-align:center}
+  .steps div.on{border-bottom-color:var(--ink);color:var(--ink);font-weight:700}
+  .steps div.done{border-bottom-color:var(--ink3);color:var(--ink2)}
+  .sticky{border-top:1px solid var(--line);background:var(--fill);padding:10px;display:flex;gap:8px;align-items:center}
+  .split{display:flex}
+  .hide-desk{display:block}
+  .only-desk{display:none}
+
+  /* ---------- modo escritorio ---------- */
+  body.desk{--w:1120px}
+  body.desk .hide-desk{display:none}
+  body.desk .only-desk{display:block}
+  body.desk .grid3{grid-template-columns:repeat(3,1fr)}
+  body.desk .grid4{grid-template-columns:repeat(4,1fr)}
+  body.desk .two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+  body.desk .cat-col{display:grid;grid-template-columns:240px 1fr;gap:18px}
+  body.desk .pad{padding:18px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <h1>E2 · Wireframes</h1>
+  <span class="meta">v1.0 · 11 ago 2026 · piloto afysa</span>
+  <div class="toggle" role="group" aria-label="Ancho de vista">
+    <button id="bm" aria-pressed="true">Móvil 375</button>
+    <button id="bd" aria-pressed="false">Escritorio 1120</button>
+  </div>
+</header>
+
+<div class="intro">
+  <p><strong>Escala de grises a propósito.</strong> D9 fija que colores, tipografía y layout se definen en código al clonar cada tenant. Este entregable fija estructura, jerarquía, estados y validaciones — no apariencia.</p>
+  <p>Mobile-first: cambia el conmutador de arriba para ver cómo se reacomoda cada pantalla. Las etiquetas en monoespaciada son anotaciones para el equipo, no texto de la interfaz.</p>
+</div>
+<div class="legend">
+  <span><i class="sw img"></i> imagen</span>
+  <span><i class="sw"></i> contenedor</span>
+  <span><i class="sw fld"></i> campo editable</span>
+  <span><i class="sw act"></i> acción principal</span>
+  <span>* campo obligatorio</span>
+</div>
+
+<main>
+
+<!-- ============ P1 HOME ============ -->
+<section class="screen">
+  <h2>P1 · Home (público)</h2>
+  <p class="desc">Trabajo de la página: en 5 segundos se entiende qué vende el lote y se llega al inventario.</p>
+  <div class="device">
+    <div class="bar"><span>afysa.com/</span><span>público</span></div>
+    <div class="pad stack" style="gap:14px">
+
+      <div class="row box" style="padding:10px;justify-content:space-between">
+        <div class="img" style="width:76px;height:26px">LOGO</div>
+        <div class="row" style="gap:10px">
+          <div class="only-desk row" style="gap:14px">
+            <span class="txt" style="width:52px"></span><span class="txt" style="width:44px"></span><span class="txt" style="width:60px"></span><span class="txt" style="width:50px"></span>
+          </div>
+          <div class="btn pri" style="padding:6px 10px;font-size:11px">WhatsApp</div>
+          <div class="hide-desk box" style="width:28px;height:24px"></div>
+        </div>
+      </div>
+      <p class="note">header fijo al hacer scroll · logo desde admin (S10)</p>
+
+      <div class="img rel" style="height:170px;flex-direction:column;gap:8px">
+        <span>HERO — imagen editable</span>
+        <div class="stack" style="align-items:center;gap:6px;width:80%">
+          <div class="txt tall" style="width:85%;background:#cfcfcf"></div>
+          <div class="txt" style="width:60%;background:#dcdcdc"></div>
+          <div class="row" style="gap:8px;margin-top:4px">
+            <div class="btn pri" style="font-size:11px">Ver inventario</div>
+            <div class="btn sec" style="font-size:11px;background:#fff">Solicitar blindaje</div>
+          </div>
+        </div>
+      </div>
+      <p class="note">h1 único de la página · botón 2 solo si el módulo de servicios está activo (EP1-08)</p>
+
+      <div>
+        <p class="cap">Categorías — h2</p>
+        <div class="grid3">
+          <div class="img" style="height:78px">Autos Blindados<br>14 unidades</div>
+          <div class="img" style="height:78px">Camionetas Blindadas<br>9 unidades</div>
+          <div class="img" style="height:78px">Pick Up's Blindadas<br>6 unidades</div>
+        </div>
+        <p class="note">orden definido en admin (EP2-01) · categorías sin inventario no se muestran</p>
+      </div>
+
+      <div>
+        <p class="cap">Vehículos destacados — máx. 6</p>
+        <div class="grid3">
+          <div class="box rel"><div class="img" style="height:88px">foto portada 4:3</div>
+            <div class="stack pad" style="gap:5px;padding:8px"><div class="txt m"></div><div class="txt s"></div><div class="txt" style="width:52%"></div></div></div>
+          <div class="box rel"><span class="tag">Apartado</span><div class="img" style="height:88px">foto portada</div>
+            <div class="stack" style="gap:5px;padding:8px"><div class="txt m"></div><div class="txt s"></div><div class="txt" style="width:52%"></div></div></div>
+          <div class="box rel"><div class="img" style="height:88px">foto portada</div>
+            <div class="stack" style="gap:5px;padding:8px"><div class="txt m"></div><div class="txt s"></div><div class="txt" style="width:46%">Precio a consultar</div></div></div>
+        </div>
+        <p class="note">móvil: carrusel horizontal · vacío: muestra los últimos publicados, nunca queda en blanco</p>
+      </div>
+
+      <div class="sec grid3">
+        <div class="stack" style="gap:5px"><div class="box" style="width:26px;height:26px"></div><div class="txt m"></div><div class="txt f"></div></div>
+        <div class="stack" style="gap:5px"><div class="box" style="width:26px;height:26px"></div><div class="txt m"></div><div class="txt f"></div></div>
+        <div class="stack" style="gap:5px"><div class="box" style="width:26px;height:26px"></div><div class="txt m"></div><div class="txt f"></div></div>
+      </div>
+      <p class="note">propuesta de valor · textos editables desde admin</p>
+
+      <div class="box" style="padding:12px" class="sec">
+        <div class="stack" style="gap:6px"><div class="txt m"></div><div class="txt l"></div>
+          <div class="row" style="gap:8px"><div class="btn pri" style="font-size:11px">WhatsApp</div><div class="btn sec" style="font-size:11px">Llamar</div></div></div>
+      </div>
+
+      <div class="sec grid4" style="color:var(--ink3)">
+        <div class="stack" style="gap:5px"><div class="txt s"></div><div class="txt m"></div><div class="txt m"></div></div>
+        <div class="stack" style="gap:5px"><div class="txt s"></div><div class="txt m"></div><div class="txt m"></div></div>
+        <div class="stack" style="gap:5px"><div class="txt s"></div><div class="txt m"></div><div class="txt m"></div></div>
+        <div class="stack" style="gap:5px"><div class="txt s"></div><div class="txt m"></div><div class="txt m"></div></div>
+      </div>
+      <p class="note">footer · incluye aviso de privacidad (S6) · NO incluye enlace al login (D4/C4)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ P2 CATÁLOGO ============ -->
+<section class="screen">
+  <h2>P2 · Catálogo / categoría</h2>
+  <p class="desc">Filtros D15: marca/modelo y nivel de blindaje. Sin precio ni año, por decisión cerrada.</p>
+  <div class="device">
+    <div class="bar"><span>/camionetas-blindadas</span><span>público</span></div>
+    <div class="pad">
+      <p class="cap">Inicio › Camionetas Blindadas</p>
+      <div class="txt tall" style="width:70%;margin-bottom:4px"></div>
+      <p class="note">h1 con conteo: “Camionetas Blindadas · 9 unidades”</p>
+
+      <div class="cat-col" style="margin-top:12px">
+        <div>
+          <div class="hide-desk btn sec full" style="display:flex;justify-content:space-between">Filtrar <span class="chip on">2</span></div>
+          <div class="only-desk box" style="padding:12px">
+            <p class="cap">Filtros</p>
+            <div class="stack" style="gap:8px">
+              <div class="fld">Marca ▾</div>
+              <div class="fld">Modelo ▾ <span style="opacity:.5">(elige marca)</span></div>
+              <p class="cap" style="margin:6px 0 2px">Nivel de blindaje</p>
+              <div class="row" style="flex-wrap:wrap;gap:6px">
+                <span class="chip on">III</span><span class="chip">IV</span><span class="chip on">V</span><span class="chip">VR4</span><span class="chip">VR6</span>
+              </div>
+              <div class="hr"></div>
+              <div class="btn sec">Limpiar filtros</div>
+            </div>
+          </div>
+          <p class="note">móvil: panel inferior deslizable con “Ver N resultados” en el pie</p>
+        </div>
+
+        <div>
+          <div class="row hide-desk" style="flex-wrap:wrap;gap:6px;margin:10px 0">
+            <span class="chip on">Toyota ✕</span><span class="chip on">Nivel V ✕</span>
+          </div>
+          <div class="grid3">
+            <div class="box rel"><div class="img" style="height:96px">foto 4:3</div>
+              <div class="stack" style="gap:5px;padding:9px"><div class="txt m"></div><div class="txt s"></div><div class="txt" style="width:58%"></div><div class="txt tall" style="width:45%"></div></div></div>
+            <div class="box rel"><span class="tag">Apartado</span><div class="img" style="height:96px">foto 4:3</div>
+              <div class="stack" style="gap:5px;padding:9px"><div class="txt m"></div><div class="txt s"></div><div class="txt" style="width:58%"></div><div class="txt tall" style="width:45%"></div></div></div>
+            <div class="box rel"><div class="img" style="height:96px">foto 4:3</div>
+              <div class="stack" style="gap:5px;padding:9px"><div class="txt m"></div><div class="txt s"></div><div class="txt" style="width:58%"></div><div class="txt tall" style="width:60%"></div></div></div>
+          </div>
+          <div class="row" style="justify-content:center;margin-top:14px"><div class="btn sec">Cargar más · 9 de 24</div></div>
+          <p class="note">tarjeta completa es enlace · URL con filtros lleva canonical a la categoría base (EP3-02)</p>
+          <p class="note warn">sin resultados → “Ninguna unidad coincide con estos filtros” + Limpiar filtros + enlace a la categoría</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ P3 FICHA ============ -->
+<section class="screen">
+  <h2>P3 · Ficha de vehículo</h2>
+  <p class="desc">La página que debe rankear e indexarse (D8). El VIN no aparece aquí en ninguna forma (D16 / EP2-09).</p>
+  <div class="device">
+    <div class="bar"><span>/vehiculos/toyota-sequoia-2023-nivel-v-a7f3</span><span>público</span></div>
+    <div class="two-col pad">
+      <div>
+        <p class="cap">Inicio › Camionetas Blindadas › Toyota Sequoia 2023</p>
+        <div class="img rel" style="height:190px">galería 4:3 · deslizable · 3 / 18
+          <span class="tag">Apartado</span>
+        </div>
+        <div class="row" style="gap:6px;margin-top:8px">
+          <div class="img" style="width:52px;height:40px"></div><div class="img" style="width:52px;height:40px"></div>
+          <div class="img" style="width:52px;height:40px"></div><div class="img" style="width:52px;height:40px"></div>
+          <div class="img" style="width:52px;height:40px">+14</div>
+        </div>
+        <p class="note">video (si existe) va primero, con póster estático · no bloquea el LCP</p>
+
+        <div class="sec">
+          <p class="cap">Ficha técnica — grupos colapsables</p>
+          <div class="stack" style="gap:8px">
+            <div class="box" style="padding:10px"><div class="row" style="justify-content:space-between"><div class="txt s"></div><span style="color:var(--ink3)">−</span></div>
+              <div class="grid2" style="margin-top:8px">
+                <div class="txt m"></div><div class="txt m"></div><div class="txt m"></div><div class="txt m"></div><div class="txt m"></div><div class="txt m"></div>
+              </div></div>
+            <div class="box" style="padding:10px"><div class="row" style="justify-content:space-between"><div class="txt s"></div><span style="color:var(--ink3)">+</span></div></div>
+            <div class="box" style="padding:10px"><div class="row" style="justify-content:space-between"><div class="txt s"></div><span style="color:var(--ink3)">+</span></div></div>
+          </div>
+          <p class="note warn">los campos vacíos NO se renderizan — “Tracción: —” resta credibilidad</p>
+        </div>
+
+        <div class="sec">
+          <p class="cap">Descripción</p>
+          <div class="stack" style="gap:5px"><div class="txt f"></div><div class="txt f"></div><div class="txt l"></div><div class="txt m"></div></div>
+          <p class="note">“Ver más” a partir de 5 líneas</p>
+        </div>
+
+        <div class="sec">
+          <p class="cap">Unidades similares — enlaces internos, ayudan a la indexación</p>
+          <div class="grid4">
+            <div class="box"><div class="img" style="height:60px"></div><div class="stack" style="gap:4px;padding:6px"><div class="txt m"></div><div class="txt s"></div></div></div>
+            <div class="box"><div class="img" style="height:60px"></div><div class="stack" style="gap:4px;padding:6px"><div class="txt m"></div><div class="txt s"></div></div></div>
+            <div class="box"><div class="img" style="height:60px"></div><div class="stack" style="gap:4px;padding:6px"><div class="txt m"></div><div class="txt s"></div></div></div>
+            <div class="box"><div class="img" style="height:60px"></div><div class="stack" style="gap:4px;padding:6px"><div class="txt m"></div><div class="txt s"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="box" style="padding:12px;margin-top:12px">
+          <div class="txt tall" style="width:88%"></div>
+          <div class="txt s" style="margin-top:6px"></div>
+          <div class="hr"></div>
+          <div class="txt tall" style="width:55%;height:22px;background:#cfcfcf"></div>
+          <p class="note">o “Precio a consultar” (EP2-05)</p>
+          <div class="row" style="gap:6px;flex-wrap:wrap;margin:10px 0">
+            <span class="chip">✓ Certificado</span><span class="chip">✓ Libre de gravamen</span><span class="chip">✓ Dictamen</span>
+          </div>
+          <p class="note">solo se muestran los sellos activos (D16)</p>
+          <div class="stack" style="gap:7px;margin-top:10px">
+            <div class="btn pri full">Escribir por WhatsApp</div>
+            <div class="btn sec full">Llamar</div>
+            <div class="btn sec full">Enviar mensaje</div>
+          </div>
+          <p class="note">los tres disparan evento: whatsapp_click · phone_click · form_submit (Épica 4)</p>
+          <p class="note warn">mensaje de WhatsApp precargado con marca, modelo, año y URL de la ficha</p>
+        </div>
+        <p class="note only-desk">columna pegajosa al hacer scroll</p>
+      </div>
+    </div>
+    <div class="sticky hide-desk">
+      <div class="stack" style="gap:3px;flex:1"><div class="txt s"></div><div class="txt tall" style="width:70%"></div></div>
+      <div class="btn pri">WhatsApp</div>
+    </div>
+    <p class="note hide-desk" style="padding:8px 12px">barra fija inferior en móvil — el elemento con más impacto en conversión de la ficha</p>
+  </div>
+</section>
+
+<!-- ============ P4 BLINDAJE ============ -->
+<section class="screen">
+  <h2>P4 · Solicitud de blindaje (servicio especial)</h2>
+  <p class="desc">URL propia y dedicada: es el servicio core de AFYSA y debe rankear por sí mismo (§5).</p>
+  <div class="device">
+    <div class="bar"><span>/solicitud-de-blindaje</span><span>público · módulo activo</span></div>
+    <div class="pad stack" style="gap:14px">
+      <div class="img" style="height:130px">HERO del servicio · h1 propio</div>
+
+      <div>
+        <p class="cap">Niveles ofrecidos — contenido editable</p>
+        <div class="grid3">
+          <div class="box" style="padding:10px"><div class="txt s"></div><div class="hr"></div><div class="stack" style="gap:5px"><div class="txt f"></div><div class="txt l"></div><div class="txt m"></div></div></div>
+          <div class="box" style="padding:10px"><div class="txt s"></div><div class="hr"></div><div class="stack" style="gap:5px"><div class="txt f"></div><div class="txt l"></div><div class="txt m"></div></div></div>
+          <div class="box" style="padding:10px"><div class="txt s"></div><div class="hr"></div><div class="stack" style="gap:5px"><div class="txt f"></div><div class="txt l"></div><div class="txt m"></div></div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <p class="cap">Proceso — numeración justificada: es una secuencia real</p>
+        <div class="row" style="gap:10px;flex-wrap:wrap">
+          <div class="box" style="padding:8px 12px;font-family:var(--mono);font-size:11px">01 · Solicitud</div>
+          <div class="box" style="padding:8px 12px;font-family:var(--mono);font-size:11px">02 · Evaluación</div>
+          <div class="box" style="padding:8px 12px;font-family:var(--mono);font-size:11px">03 · Blindaje</div>
+          <div class="box" style="padding:8px 12px;font-family:var(--mono);font-size:11px">04 · Entrega</div>
+        </div>
+      </div>
+
+      <div class="box sec" style="padding:14px">
+        <p class="cap">Formulario — campos de S3</p>
+        <div class="stack" style="gap:8px">
+          <div class="fld req">Nombre completo</div>
+          <div class="grid2">
+            <div class="fld req">Teléfono / WhatsApp</div>
+            <div class="fld req">Correo</div>
+          </div>
+          <p class="cap" style="margin-top:4px">Vehículo a blindar</p>
+          <div class="grid3">
+            <div class="fld req">Marca ▾</div><div class="fld req">Modelo ▾</div><div class="fld req">Año</div>
+          </div>
+          <div class="fld">Nivel deseado ▾</div>
+          <div class="fld" style="height:64px">Comentarios</div>
+          <div class="row" style="gap:8px;align-items:flex-start">
+            <div class="box" style="width:16px;height:16px;flex:none"></div>
+            <div class="stack" style="gap:4px;flex:1"><div class="txt f"></div><div class="txt m"></div></div>
+          </div>
+          <p class="note warn">consentimiento obligatorio con enlace al aviso de privacidad (S6) — sin marcar, no envía</p>
+          <div class="btn pri full">Enviar solicitud</div>
+          <p class="note">honeypot invisible + límite por IP (R4) · éxito reemplaza el formulario por confirmación + botón de WhatsApp</p>
+        </div>
+      </div>
+      <p class="note">pendiente S3: confirmar con AFYSA si se agregan presupuesto estimado y plazo</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ P6 / P8 ============ -->
+<section class="screen">
+  <h2>P6 · Contacto &nbsp;·&nbsp; P8 · Error 404</h2>
+  <p class="desc">Ningún estado vacío es un callejón sin salida: todos ofrecen una acción.</p>
+  <div class="device">
+    <div class="bar"><span>/contacto</span><span>público</span></div>
+    <div class="two-col pad">
+      <div class="stack" style="gap:10px">
+        <div class="txt tall" style="width:50%"></div>
+        <div class="box" style="padding:12px">
+          <div class="stack" style="gap:8px">
+            <div class="row" style="gap:8px"><div class="box" style="width:16px;height:16px"></div><div class="txt m"></div></div>
+            <div class="row" style="gap:8px"><div class="box" style="width:16px;height:16px"></div><div class="txt s"></div></div>
+            <div class="row" style="gap:8px"><div class="box" style="width:16px;height:16px"></div><div class="txt m"></div></div>
+            <div class="hr"></div>
+            <p class="cap">Horarios — día actual resaltado</p>
+            <div class="stack" style="gap:4px">
+              <div class="row" style="justify-content:space-between"><div class="txt" style="width:70px"></div><div class="txt" style="width:90px"></div></div>
+              <div class="row" style="justify-content:space-between"><div class="txt" style="width:70px;background:#c9c9c9"></div><div class="txt" style="width:90px;background:#c9c9c9"></div></div>
+              <div class="row" style="justify-content:space-between"><div class="txt" style="width:70px"></div><div class="txt" style="width:90px"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="img" style="height:130px">MAPA · carga diferida</div>
+        <p class="note">móvil: mapa después de los datos, no antes</p>
+      </div>
+      <div class="box" style="padding:12px">
+        <p class="cap">Formulario de contacto general</p>
+        <div class="stack" style="gap:8px">
+          <div class="fld req">Nombre</div><div class="fld req">Teléfono</div><div class="fld req">Correo</div>
+          <div class="fld" style="height:70px">Mensaje</div>
+          <div class="row" style="gap:8px"><div class="box" style="width:16px;height:16px;flex:none"></div><div class="txt f"></div></div>
+          <div class="btn pri full">Enviar</div>
+        </div>
+      </div>
+    </div>
+    <div class="pad sec">
+      <p class="cap">404</p>
+      <div class="box" style="padding:16px;text-align:center">
+        <div class="stack" style="gap:8px;align-items:center">
+          <div class="txt tall" style="width:60%"></div>
+          <div class="fld" style="width:80%">Buscar un vehículo</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center">
+            <span class="chip">Autos Blindados</span><span class="chip">Camionetas</span><span class="chip">Pick Up's</span><span class="chip">Clásicos</span>
+          </div>
+          <div class="grid4" style="width:100%;margin-top:6px">
+            <div class="img" style="height:52px"></div><div class="img" style="height:52px"></div><div class="img" style="height:52px"></div><div class="img" style="height:52px"></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">últimos publicados + categorías + buscador (EP3-14)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A0 LOGIN ============ -->
+<section class="screen">
+  <h2>A0 · Login (ruta no obvia)</h2>
+  <p class="desc">No enlazado desde el sitio, con <code>noindex</code> y ausente de <code>robots.txt</code> (C4). Rate limit tras 5 intentos.</p>
+  <div class="device" style="--w:375px;width:375px">
+    <div class="bar"><span>/acceso-afysa-4821</span><span>admin</span></div>
+    <div class="pad" style="padding:34px 22px">
+      <div class="stack" style="gap:12px;align-items:center">
+        <div class="img" style="width:96px;height:34px">LOGO</div>
+        <div class="stack" style="gap:8px;width:100%;margin-top:8px">
+          <div class="fld req">Correo</div>
+          <div class="fld req">Contraseña</div>
+          <div class="btn pri full">Entrar</div>
+          <div style="text-align:center"><span class="txt s" style="display:inline-block"></span></div>
+        </div>
+      </div>
+      <p class="note warn" style="margin-top:16px">error genérico: “Correo o contraseña incorrectos” — nunca revela si la cuenta existe</p>
+      <p class="note">sin enlace de registro · sesión expira por inactividad a las 12 h</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A1 PANEL ============ -->
+<section class="screen">
+  <h2>A1 · Panel (dashboard)</h2>
+  <p class="desc">Las tres métricas van separadas, nunca sumadas (C3 / S8). Es el argumento de renovación (R3).</p>
+  <div class="device">
+    <div class="bar"><span>admin · Panel</span><span>agosto 2026 ▾</span></div>
+    <div class="split">
+      <div class="side only-desk">
+        <div class="img" style="height:26px;margin-bottom:10px">LOGO</div>
+        <div class="item on">Panel</div>
+        <div class="item">Inventario</div>
+        <div class="item sub">Categorías</div>
+        <div class="item sub">Vehículos</div>
+        <div class="item">Contenido</div>
+        <div class="item sub">Nosotros</div>
+        <div class="item sub">Contacto</div>
+        <div class="item sub">Servicios especiales</div>
+        <div class="item">Leads</div>
+        <div class="item">Ajustes</div>
+        <div class="item">Créditos AI</div>
+        <div class="hr"></div>
+        <div class="item">Cerrar sesión</div>
+        <p class="note" style="margin-top:8px">sin “Diseño” ni “Tema” (D9)</p>
+      </div>
+      <div class="pad" style="flex:1">
+        <div class="grid4">
+          <div class="kpi"><div class="k">Leads del mes</div><div class="v">12</div><div class="d">↑ 4 vs. mes anterior</div></div>
+          <div class="kpi"><div class="k">Intenciones de contacto</div><div class="v">87</div><div class="d">WhatsApp + teléfono</div></div>
+          <div class="kpi"><div class="k">Vistas de fichas</div><div class="v">1,340</div><div class="d">sin rastreadores</div></div>
+          <div class="kpi"><div class="k">Frescura · KPI 2</div><div class="v">94%</div><div class="d">revisado ≤ 7 días</div></div>
+        </div>
+        <p class="note warn">leads ≠ intenciones. Sumarlas hace que el reporte del mes 2 no sea comparable (C3)</p>
+
+        <div class="two-col" style="margin-top:16px">
+          <div class="box" style="padding:12px">
+            <p class="cap">Vehículos más vistos</p>
+            <table class="tbl">
+              <tr><th>Vehículo</th><th>Vistas</th><th>Intenc.</th><th>Leads</th></tr>
+              <tr><td>Toyota Sequoia 2023</td><td>412</td><td>31</td><td>5</td></tr>
+              <tr><td>Suburban 2022 Nivel V</td><td>288</td><td>19</td><td>3</td></tr>
+              <tr><td>RAM 2500 2024</td><td>174</td><td>12</td><td>1</td></tr>
+              <tr><td>Tahoe 2021</td><td>96</td><td>4</td><td>0</td></tr>
+            </table>
+          </div>
+          <div class="box" style="padding:12px">
+            <p class="cap">Leads recientes</p>
+            <div class="stack" style="gap:9px">
+              <div class="row" style="gap:8px"><span class="dot"></span><div class="stack" style="gap:3px;flex:1"><div class="txt m"></div><div class="txt s"></div></div></div>
+              <div class="row" style="gap:8px"><span class="dot"></span><div class="stack" style="gap:3px;flex:1"><div class="txt m"></div><div class="txt s"></div></div></div>
+              <div class="row" style="gap:8px"><span class="dot o"></span><div class="stack" style="gap:3px;flex:1"><div class="txt m"></div><div class="txt s"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top:14px">
+          <div class="box" style="padding:12px">
+            <p class="cap">Leads y vistas por día</p>
+            <div class="img" style="height:110px">gráfica de líneas</div>
+          </div>
+          <div class="stack" style="gap:10px">
+            <div class="kpi"><div class="k">Tiempo prom. de publicación · KPI 1</div><div class="v">4:12</div><div class="d">sin contar subida de fotos</div></div>
+            <div class="kpi"><div class="k">Créditos AI</div><div class="v">340</div><div class="d">de 500 asignados</div></div>
+          </div>
+        </div>
+        <p class="note warn">mes 1 sin datos → no mostrar ceros: explicar qué aparecerá aquí y qué falta para llenarlo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A2 INVENTARIO ============ -->
+<section class="screen">
+  <h2>A2 · Inventario · Vehículos</h2>
+  <p class="desc">Los vehículos nunca se borran (§7): no existe acción de eliminar en ninguna pantalla.</p>
+  <div class="device">
+    <div class="bar"><span>admin · Inventario › Vehículos</span><span>82 unidades</span></div>
+    <div class="pad">
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <div class="fld" style="flex:1;min-width:150px">Buscar marca, modelo, año o VIN</div>
+        <div class="btn sec">Filtros ▾</div>
+        <div class="btn pri">Agregar vehículo</div>
+      </div>
+      <div class="row" style="gap:6px;flex-wrap:wrap;margin:10px 0">
+        <span class="chip on">Disponible ✕</span><span class="chip">Apartado</span><span class="chip">Vendido</span><span class="chip">En consignación</span><span class="chip">Sin revisar +7 días</span>
+      </div>
+      <p class="note">“consignación” es filtro interno, no estado público (C1 / S7)</p>
+
+      <div class="only-desk">
+        <table class="tbl" style="margin-top:8px">
+          <tr><th></th><th></th><th>Vehículo</th><th>Precio</th><th>Estado</th><th>Vistas</th><th>Leads</th><th>Última revisión</th><th></th></tr>
+          <tr><td><div class="box" style="width:14px;height:14px"></div></td><td><div class="img" style="width:44px;height:32px"></div></td><td>Toyota Sequoia 2023 · Nivel V</td><td>$1,850,000</td><td>Disponible</td><td>412</td><td>5</td><td>hace 2 días</td><td>⋯</td></tr>
+          <tr><td><div class="box" style="width:14px;height:14px"></div></td><td><div class="img" style="width:44px;height:32px"></div></td><td>Suburban 2022 · Nivel V</td><td>$1,420,000</td><td>Apartado</td><td>288</td><td>3</td><td><span class="dot"></span> hace 12 días</td><td>⋯</td></tr>
+          <tr><td><div class="box" style="width:14px;height:14px"></div></td><td><div class="img" style="width:44px;height:32px"></div></td><td>RAM 2500 2024</td><td>A consultar</td><td>Disponible</td><td>174</td><td>1</td><td>hace 1 día</td><td>⋯</td></tr>
+          <tr><td><div class="box" style="width:14px;height:14px"></div></td><td><div class="img" style="width:44px;height:32px"></div></td><td>Tahoe 2021 · Nivel IV</td><td>$980,000</td><td>Vendido</td><td>96</td><td>0</td><td>—</td><td>⋯</td></tr>
+        </table>
+      </div>
+
+      <div class="hide-desk stack" style="gap:8px;margin-top:8px">
+        <div class="box row" style="padding:8px;gap:8px">
+          <div class="img" style="width:56px;height:44px;flex:none"></div>
+          <div class="stack" style="gap:4px;flex:1"><div class="txt l"></div><div class="txt s"></div><div class="row" style="gap:6px"><span class="chip">Disponible</span><span class="chip">412 vistas</span></div></div>
+          <div style="color:var(--ink3)">⋯</div>
+        </div>
+        <div class="box row" style="padding:8px;gap:8px">
+          <div class="img" style="width:56px;height:44px;flex:none"></div>
+          <div class="stack" style="gap:4px;flex:1"><div class="txt l"></div><div class="txt s"></div><div class="row" style="gap:6px"><span class="chip">Apartado</span><span class="chip"><span class="dot"></span> 12 días sin revisar</span></div></div>
+          <div style="color:var(--ink3)">⋯</div>
+        </div>
+      </div>
+      <p class="note">móvil: la tabla se vuelve tarjetas · el admin se usa desde el celular en el estacionamiento</p>
+
+      <div class="sticky" style="margin-top:12px">
+        <span style="font-size:12px;color:var(--ink2)">2 seleccionados</span>
+        <div class="btn sec" style="font-size:11px">Marcar revisado</div>
+        <div class="btn sec" style="font-size:11px">Cambiar estado</div>
+      </div>
+      <p class="note warn">menú ⋯ : Editar · Duplicar · Marcar revisado · Cambiar estado · Ver ficha pública. NO “Eliminar”</p>
+      <p class="note">frescura: sin marca ≤7 días · ámbar 7–21 · rojo >21 (EP2-12 / KPI 2)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A4 ALTA ============ -->
+<section class="screen">
+  <h2>A4 · Alta de vehículo — 5 pasos</h2>
+  <p class="desc">Meta: menos de 5 min sin fotos. Se logra con 8 campos obligatorios en los pasos 1 y 3, y todo lo demás colapsado.</p>
+  <div class="device">
+    <div class="bar"><span>admin · Nuevo vehículo</span><span>Guardado hace 3 s</span></div>
+    <div class="pad">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <div class="txt tall" style="width:45%"></div>
+        <div class="row" style="gap:8px"><div class="btn sec" style="font-size:11px">Guardar borrador</div><div class="btn sec" style="font-size:11px;opacity:.45">Publicar</div></div>
+      </div>
+      <p class="note warn">“Publicar” deshabilitado hasta cumplir mínimos; al pasar el cursor lista lo que falta</p>
+
+      <div class="steps" style="margin:12px 0 14px">
+        <div class="done">1 · Identificación</div><div class="done">2 · Blindaje</div><div class="on">3 · Comercial</div><div>4 · Fotos</div><div>5 · Publicar</div>
+      </div>
+
+      <div class="two-col">
+        <div class="box" style="padding:12px">
+          <p class="cap">Paso 3 · Comercial</p>
+          <div class="stack" style="gap:9px">
+            <div class="grid2">
+              <div class="fld req">Precio (MXN)</div>
+              <div class="row box" style="padding:9px;gap:8px;align-items:center"><div class="box" style="width:28px;height:16px;border-radius:999px"></div><span style="font-size:12px;color:var(--ink2)">Precio a consultar</span></div>
+            </div>
+            <div class="fld req">Categoría principal ▾</div>
+            <div class="fld">+ Categorías adicionales</div>
+            <div class="grid2">
+              <div class="fld">Estado ▾ <span style="opacity:.6">Disponible</span></div>
+              <div class="row box" style="padding:9px;gap:8px;align-items:center"><div class="box" style="width:28px;height:16px;border-radius:999px"></div><span style="font-size:12px;color:var(--ink2)">Destacado</span></div>
+            </div>
+            <div class="row box" style="padding:9px;gap:8px;align-items:center"><div class="box" style="width:28px;height:16px;border-radius:999px"></div><span style="font-size:12px;color:var(--ink2)">En consignación (interno)</span></div>
+            <div class="hr"></div>
+            <div class="row" style="justify-content:space-between;color:var(--ink3);font-size:12px"><span>Ver más — VIN y banderas de confianza</span><span>+</span></div>
+          </div>
+          <p class="note warn">campo VIN con leyenda fija: “Uso interno. Nunca se muestra en el sitio.” (D16)</p>
+          <p class="note">interfaz solo MXN · la BD guarda currency con default MXN (§7)</p>
+        </div>
+
+        <div class="stack" style="gap:12px">
+          <div class="box" style="padding:12px">
+            <p class="cap">Paso 2 · Blindaje — se salta si no aplica</p>
+            <div class="row box" style="padding:9px;gap:8px;align-items:center;margin-bottom:8px"><div class="box" style="width:28px;height:16px;border-radius:999px;background:var(--ink)"></div><span style="font-size:12px">¿Está blindado?</span></div>
+            <div class="stack" style="gap:8px">
+              <div class="fld req">Nivel ▾ (lista cerrada)</div>
+              <div class="fld">Blindadora ▾ + agregar</div>
+              <div class="grid2"><div class="fld">Origen ▾</div><div class="fld">Certificación</div></div>
+            </div>
+            <p class="note">el nivel alimenta el filtro D15 y el JSON-LD de la ficha</p>
+          </div>
+          <div class="box" style="padding:12px">
+            <p class="cap">Paso 1 · combobox con “Agregar”</p>
+            <div class="stack" style="gap:8px">
+              <div class="fld req">Marca ▾ — buscar o agregar</div>
+              <div class="fld req">Modelo ▾ — depende de la marca</div>
+              <div class="grid2"><div class="fld req">Año</div><div class="fld req">Kilometraje</div></div>
+            </div>
+            <p class="note warn">marca y modelo normalizados, nunca texto libre (S13) — si no, el filtro D15 se ensucia al tercer vehículo</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="box sec" style="padding:12px">
+        <p class="cap">Paso 4 · Fotos — galería reordenable</p>
+        <div class="box" style="border-style:dashed;padding:18px;text-align:center;color:var(--ink3);font-size:12px">Arrastra fotos aquí o selecciónalas</div>
+        <div class="grid4" style="margin-top:10px">
+          <div class="img rel" style="height:66px"><span class="tag">Portada</span></div>
+          <div class="img" style="height:66px"></div><div class="img" style="height:66px"></div><div class="img" style="height:66px"></div>
+        </div>
+        <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+          <div class="btn sec" style="font-size:11px">Procesar con AI · 4 créditos</div>
+          <div class="btn sec" style="font-size:11px">Generar slideshow · 10 créditos</div>
+        </div>
+        <p class="note warn">el costo en créditos se muestra ANTES de confirmar (EP5-08) · las fotos originales siempre se conservan</p>
+      </div>
+
+      <div class="box sec" style="padding:12px">
+        <p class="cap">Paso 5 · Resumen de publicación</p>
+        <div class="stack" style="gap:6px;font-size:12px;color:var(--ink2)">
+          <div class="row" style="gap:8px"><span>✓</span><div class="txt m"></div></div>
+          <div class="row" style="gap:8px"><span>✓</span><div class="txt m"></div></div>
+          <div class="row" style="gap:8px"><span>!</span><div class="txt l"></div><span style="text-decoration:underline">ir al paso 4</span></div>
+        </div>
+        <div class="row" style="gap:8px;margin-top:12px"><div class="btn sec">Guardar borrador</div><div class="btn pri">Publicar</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A5 DETALLE ============ -->
+<section class="screen">
+  <h2>A5 · Detalle de vehículo — historial</h2>
+  <p class="desc">El historial de estados es lo que permite la vista de inventario completo sin borrar nada (§7).</p>
+  <div class="device">
+    <div class="bar"><span>admin · Toyota Sequoia 2023</span><span>Disponible</span></div>
+    <div class="pad">
+      <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-start">
+        <div class="img" style="width:110px;height:80px;flex:none"></div>
+        <div class="stack" style="gap:6px;flex:1;min-width:160px"><div class="txt tall" style="width:75%"></div><div class="txt s"></div><span class="chip">Disponible</span></div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <div class="btn sec" style="font-size:11px">Editar</div>
+          <div class="btn sec" style="font-size:11px">Duplicar</div>
+          <div class="btn sec" style="font-size:11px">Marcar revisado</div>
+          <div class="btn pri" style="font-size:11px">Cambiar estado</div>
+        </div>
+      </div>
+      <div class="row" style="gap:16px;margin:14px 0 10px;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:12px">
+        <span style="color:var(--ink3)">Resumen</span><span style="font-weight:650;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:-9px">Historial</span><span style="color:var(--ink3)">Medición</span>
+      </div>
+      <div class="stack" style="gap:12px;padding-left:10px;border-left:2px solid var(--line)">
+        <div class="stack" style="gap:3px"><div class="row" style="gap:8px"><span class="dot"></span><div class="txt m"></div></div><div class="txt s" style="margin-left:15px"></div></div>
+        <div class="stack" style="gap:3px"><div class="row" style="gap:8px"><span class="dot o"></span><div class="txt m"></div></div><div class="txt s" style="margin-left:15px"></div></div>
+        <div class="stack" style="gap:3px"><div class="row" style="gap:8px"><span class="dot o"></span><div class="txt m"></div></div><div class="txt s" style="margin-left:15px"></div></div>
+      </div>
+      <p class="note">cada entrada: estado anterior → nuevo, usuario, fecha y nota opcional (vehicle_status_history)</p>
+      <div class="box sec" style="padding:12px">
+        <p class="cap">Diálogo al marcar “Vendido”</p>
+        <div class="stack" style="gap:7px">
+          <div class="txt l"></div>
+          <div class="stack" style="gap:4px;font-size:11.5px;color:var(--ink2);padding-left:10px">
+            <div>· La ficha sale del sitio público</div>
+            <div>· Su URL redirige 301 a la categoría</div>
+            <div>· Pierde el destacado</div>
+            <div>· Sale del sitemap</div>
+          </div>
+          <div class="fld">Nota (opcional)</div>
+          <div class="row" style="gap:8px"><div class="btn sec">Cancelar</div><div class="btn pri">Marcar vendido</div></div>
+        </div>
+        <p class="note warn">el diálogo dice lo que va a pasar, no “¿estás seguro?” (D14)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A6 REVISIÓN AI ============ -->
+<section class="screen">
+  <h2>A6 · Revisión de fotos procesadas con AI</h2>
+  <p class="desc">Cola de trabajo separada del alta, para que la revisión no rompa el KPI 1. No existe “Aprobar todas”.</p>
+  <div class="device">
+    <div class="bar"><span>admin · Revisión AI</span><span>6 pendientes</span></div>
+    <div class="pad">
+      <div class="two-col">
+        <div>
+          <p class="cap">Comparador — divisor deslizable, zoom sincronizado</p>
+          <div class="row" style="gap:0">
+            <div class="img" style="height:190px;flex:1;border-right:2px solid var(--ink)">ORIGINAL</div>
+            <div class="img" style="height:190px;flex:1">PROCESADA</div>
+          </div>
+          <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+            <div class="btn pri">Aprobar</div>
+            <div class="btn sec">Rechazar — alteró el vehículo</div>
+            <div class="btn sec">Rechazar — mala calidad</div>
+            <div class="btn sec">Volver al original</div>
+          </div>
+          <p class="note warn">“alteró el vehículo” repone el crédito (S9) · “mala calidad” no lo repone</p>
+          <p class="note">el motivo queda registrado: es la evidencia para cambiar de proveedor si la tasa de alteración sube</p>
+        </div>
+        <div class="box" style="padding:12px">
+          <p class="cap">Cola por vehículo</p>
+          <div class="stack" style="gap:8px">
+            <div class="row box" style="padding:7px;gap:8px"><div class="img" style="width:40px;height:30px"></div><div class="stack" style="gap:3px;flex:1"><div class="txt m"></div><div class="txt s"></div></div></div>
+            <div class="row box" style="padding:7px;gap:8px"><div class="img" style="width:40px;height:30px"></div><div class="stack" style="gap:3px;flex:1"><div class="txt m"></div><div class="txt s"></div></div></div>
+            <div class="row box" style="padding:7px;gap:8px"><div class="img" style="width:40px;height:30px"></div><div class="stack" style="gap:3px;flex:1"><div class="txt m"></div><div class="txt s"></div></div></div>
+          </div>
+          <div class="hr"></div>
+          <p class="note">regla dura §8: la AI nunca cambia color, borra defectos ni inventa partes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A7 LEADS ============ -->
+<section class="screen">
+  <h2>A7 · Leads (mini-CRM)</h2>
+  <p class="desc">Tres estados y notas, sin pipeline (D11). Solo entran aquí los contactos con datos, no los clics (C3).</p>
+  <div class="device">
+    <div class="bar"><span>admin · Leads</span><span>12 este mes</span></div>
+    <div class="pad">
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <div class="fld" style="flex:1;min-width:150px">Buscar nombre, teléfono o correo</div>
+        <div class="btn sec">Filtros ▾</div>
+        <div class="btn sec">Exportar CSV</div>
+      </div>
+      <div class="row" style="gap:6px;flex-wrap:wrap;margin:10px 0">
+        <span class="chip on">Nuevo ✕</span><span class="chip">Contactado</span><span class="chip">Cerrado</span><span class="chip">Origen: inventario</span><span class="chip">Origen: blindaje</span>
+      </div>
+      <div class="two-col">
+        <div>
+          <table class="tbl">
+            <tr><th></th><th>Fecha</th><th>Nombre</th><th>Teléfono</th><th>Origen</th><th>Vehículo</th><th>Estado</th></tr>
+            <tr><td><span class="dot"></span></td><td>10 ago</td><td>—</td><td>—</td><td>Inventario</td><td>Sequoia 2023</td><td>Nuevo ▾</td></tr>
+            <tr><td><span class="dot"></span></td><td>09 ago</td><td>—</td><td>—</td><td>Blindaje</td><td>—</td><td>Nuevo ▾</td></tr>
+            <tr><td><span class="dot o"></span></td><td>08 ago</td><td>—</td><td>—</td><td>Contacto</td><td>—</td><td>Contactado ▾</td></tr>
+            <tr><td><span class="dot o"></span></td><td>05 ago</td><td>—</td><td>—</td><td>Inventario</td><td>Suburban 2022</td><td>Cerrado ▾</td></tr>
+          </table>
+          <p class="note">el estado se cambia desde la fila, sin abrir el detalle</p>
+        </div>
+        <div class="box" style="padding:12px">
+          <p class="cap">Detalle — cajón lateral</p>
+          <div class="stack" style="gap:8px">
+            <div class="txt tall" style="width:60%"></div>
+            <div class="stack" style="gap:5px"><div class="txt m"></div><div class="txt m"></div><div class="txt l"></div></div>
+            <div class="row box" style="padding:7px;gap:8px"><div class="img" style="width:44px;height:32px"></div><div class="stack" style="gap:3px;flex:1"><div class="txt m"></div><div class="txt s"></div></div></div>
+            <p class="cap" style="margin-top:4px">Mensaje</p>
+            <div class="box" style="padding:9px"><div class="stack" style="gap:5px"><div class="txt f"></div><div class="txt l"></div></div></div>
+            <div class="fld">Estado ▾ Nuevo</div>
+            <p class="cap">Notas — acumulativas, con fecha y autor</p>
+            <div class="stack" style="gap:6px">
+              <div class="box" style="padding:8px"><div class="txt s" style="margin-bottom:4px"></div><div class="txt l"></div></div>
+              <div class="fld" style="height:48px">Agregar nota</div>
+            </div>
+            <div class="btn pri full">Abrir WhatsApp con este contacto</div>
+          </div>
+        </div>
+      </div>
+      <p class="note warn">estado vacío: “Aún no hay leads. Aparecerán aquí cuando alguien llene un formulario del sitio.” + enlace al panel</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A10 AJUSTES ============ -->
+<section class="screen">
+  <h2>A10 · Ajustes</h2>
+  <p class="desc">La ausencia de una pestaña de apariencia es intencional (D9) y así se explica en la capacitación.</p>
+  <div class="device">
+    <div class="bar"><span>admin · Ajustes</span><span></span></div>
+    <div class="pad">
+      <div class="row" style="gap:16px;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:12px;margin-bottom:14px">
+        <span style="font-weight:650;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:-9px">Sitio</span>
+        <span style="color:var(--ink3)">Contacto</span><span style="color:var(--ink3)">Legal</span><span style="color:var(--ink3)">Cuentas</span>
+      </div>
+      <div class="two-col">
+        <div class="box" style="padding:12px">
+          <p class="cap">Sitio</p>
+          <div class="stack" style="gap:9px">
+            <div class="fld req">Nombre del lote</div>
+            <div class="fld">Título por default para SEO</div>
+            <div class="fld" style="height:52px">Descripción por default para SEO</div>
+            <div class="grid2">
+              <div class="stack" style="gap:5px"><span class="cap">Logo claro</span><div class="img" style="height:52px">subir</div></div>
+              <div class="stack" style="gap:5px"><span class="cap">Logo oscuro</span><div class="img" style="height:52px">subir</div></div>
+            </div>
+            <div class="stack" style="gap:5px"><span class="cap">Favicon</span><div class="img" style="width:44px;height:44px">32px</div></div>
+          </div>
+          <p class="note warn">única excepción a D9: logo y favicon son identidad, no diseño (C5 / S10)</p>
+        </div>
+        <div class="box" style="padding:12px">
+          <p class="cap">Contacto</p>
+          <div class="stack" style="gap:9px">
+            <div class="fld req">WhatsApp · formato +52…</div>
+            <div class="fld">Teléfonos (lista)</div>
+            <div class="fld">Correos que reciben aviso de lead nuevo</div>
+            <div class="fld">Dirección</div>
+            <div class="fld">Horarios por día</div>
+            <div class="fld">Redes sociales</div>
+          </div>
+          <p class="note">WhatsApp obligatorio antes de poder publicar el sitio (EP1-06)</p>
+          <p class="note warn">no hay ningún control de color, tipografía, espaciado ni layout en toda esta pantalla</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  const bm = document.getElementById('bm'), bd = document.getElementById('bd');
+  function setMode(desk){
+    document.body.classList.toggle('desk', desk);
+    bm.setAttribute('aria-pressed', String(!desk));
+    bd.setAttribute('aria-pressed', String(desk));
+  }
+  bm.addEventListener('click', () => setMode(false));
+  bd.addEventListener('click', () => setMode(true));
+</script>
+</body>
+</html>
